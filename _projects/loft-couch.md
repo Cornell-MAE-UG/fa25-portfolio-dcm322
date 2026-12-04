@@ -4,11 +4,17 @@ title: "Loft Couch: A Two-Level Dorm Seating and Lounge Structure"
 description: "A self-designed, self-built elevated couch platform with a lounge area underneath, evaluated using structural analysis in Python."
 image: /assets/images/front-view.jpg
 ---
+<style>
+.loft-couch-content img { display: block; max-width: min(100%, 420px); height: auto; margin: 1rem auto; border-radius: 8px; }
+.loft-couch-content table img { max-width: 180px; margin: .25rem auto; }
+</style>
+
+<div class="loft-couch-content" markdown="1">
 # Loft Couch: a Two-Level Dorm Seating and Lounge Structure
 
 A self-designed, self-built elevated couch platform with a lounge area underneath. I designed the frame in dimensional lumber, tied it together with structural connectors, and then checked it with a statics and strength-of-materials analysis in Python.
 
-![Front view](/assets/images/front-view.jpg)
+![Front view]({{ '/assets/images/front-view.jpg' | relative_url }})
 
 ## Design goals
 
@@ -21,22 +27,22 @@ A self-designed, self-built elevated couch platform with a lounge area underneat
 
 | Subsystem | What it is | Photo |
 |---|---|---|
-| Legs | 2x4 uprights, with 2x4 rungs between them that double as a ladder and as cross-bracing | ![](assets/images/side-ladder.jpg) |
-| Deck frame | 2x4 beams along the length, 2x4 joists front to back, 2x decking on top | ![](assets/images/underside-joists.jpg) |
-| Corner joints | Simpson Strong-Tie tension ties (looks like the DTT-series, ESR-2523) fastened with structural screws | ![](assets/images/simpson-tie-detail.jpg) |
-| Couch attachment | Steel L-brackets screwed to the couch frame and to a 2x4 rail on the deck | ![](assets/images/couch-mounting-brackets.jpg) |
+| Legs | 2x4 uprights, with 2x4 rungs between them that double as a ladder and as cross-bracing | ![Side ladder]({{ '/assets/images/side-ladder.jpg' | relative_url }}) |
+| Deck frame | 2x4 beams along the length, 2x4 joists front to back, 2x decking on top | ![Underside joists]({{ '/assets/images/underside-joists.jpg' | relative_url }}) |
+| Corner joints | Simpson Strong-Tie tension ties (looks like the DTT-series, ESR-2523) fastened with structural screws | ![Simpson tie detail]({{ '/assets/images/simpson-tie-detail.jpg' | relative_url }}) |
+| Couch attachment | Steel L-brackets screwed to the couch frame and to a 2x4 rail on the deck | ![Couch mounting brackets]({{ '/assets/images/couch-mounting-brackets.jpg' | relative_url }}) |
 
 More detail shots:
 
-![Corner connectors](assets/images/corner-connectors.jpg)
-![Beam to couch bracket](assets/images/beam-couch-bracket.jpg)
-![Ladder rung](assets/images/ladder-rung.jpg)
+![Corner connectors]({{ '/assets/images/corner-connectors.jpg' | relative_url }})
+![Beam to couch bracket]({{ '/assets/images/beam-couch-bracket.jpg' | relative_url }})
+![Ladder rung]({{ '/assets/images/ladder-rung.jpg' | relative_url }})
 
 ## Load path
 
 Vertical load travels from the couch and occupants into the deck planks, through the joists into the long beams, across the corner ties into the legs, and into the floor. The ties are the only moment-resisting links between the deck and the legs, so they govern sideways stiffness.
 
-![Load path](figures/load_path.png)
+![Load path]({{ '/assets/images/figures/load_path.png' | relative_url }})
 
 ## Analysis
 
@@ -71,11 +77,11 @@ Design vertical load: **P = 140 lb dead + 1.5 x 400 lb live = 740 lb**.
 4. **Tipping.** Overturning force about a long edge, F = W(D/2)/h, compared against a 75 lb shove.
 5. **Racking.** The shove is split across four legs, the resulting moment at each leg top is converted to a couple across the tie plate, and that is compared against screw capacity.
 
-![Beam diagrams](figures/beam_diagrams.png)
+![Beam diagrams]({{ '/assets/images/figures/beam_diagrams.png' | relative_url }})
 
 ### Results
 
-![Utilization](figures/utilization.png)
+![Utilization]({{ '/assets/images/figures/utilization.png' | relative_url }})
 
 | Check | Demand / allowable | Verdict |
 |---|---|---|
@@ -94,7 +100,7 @@ Design vertical load: **P = 140 lb dead + 1.5 x 400 lb live = 740 lb**.
 - **The long beam span is the weak link.** A single 2x4 spanning 60 in with no intermediate support is at 134% of allowable bending stress under the full dynamic design load. The model is deliberately conservative: it ignores the couch's own 2x4 rails and the decking planks, which stiffen the beam in reality (composite action), and it assumes the worst-case simultaneous load. It is still the right place to add margin.
 - **Adding a mid-span leg cuts beam bending stress by about 75%.** Halving the span cuts the moment by 4x, so utilization drops from 1.34 to **0.34**. Doubling the beam (two 2x4s fastened face to face) gets a similar benefit without changing the layout.
 
-![Span sensitivity](figures/span_sensitivity.png)
+![Span sensitivity]({{ '/assets/images/figures/span_sensitivity.png' | relative_url }})
 
 - **Stiffness in the racking direction depends on the corner ties.** At 75 lb of shove the ties are at 77% of screw capacity. A diagonal knee brace in each frame plane, or tying the back legs to a wall stud where the room allows it, would raise this margin substantially.
 - **It can tip.** A free-standing structure like this overturns at about 150 lb of lateral force at seat height. Anchoring the top rail to the wall (with permission in a dorm) removes the tipping mode.
@@ -111,5 +117,7 @@ Design vertical load: **P = 140 lb dead + 1.5 x 400 lb live = 740 lb**.
 - Dimensions, weights and the screw capacity are estimates, and lumber properties are approximate stud-grade values. The legs also look like they may be a denser species than SPF, which would help.
 - Joints are treated as pinned for gravity load and as simple couples for racking. A frame analysis (FEA) would capture the real joint stiffness.
 - This was just a passion project/hobby where I used my engineering knowledge to build upon, one of which I hope to have many more of. 
+
+</div>
 
 

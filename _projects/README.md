@@ -22,15 +22,15 @@ A self-designed, self-built elevated couch platform with a lounge area underneat
 
 More detail shots:
 
-![Corner connectors](images/corner-connectors.jpg)
-![Beam to couch bracket](images/beam-couch-bracket.jpg)
-![Ladder rung](images/ladder-rung.jpg)
+![Corner connectors](assets/images/corner-connectors.jpg)
+![Beam to couch bracket](assets/images/beam-couch-bracket.jpg)
+![Ladder rung](assets/images/ladder-rung.jpg)
 
 ## Load path
 
 Vertical load travels from the couch and occupants into the deck planks, through the joists into the long beams, across the corner ties into the legs, and into the floor. The ties are the only moment-resisting links between the deck and the legs, so they govern sideways stiffness.
 
-![Load path](figures/load_path.png)
+![Load path](assets/images/figures/load_path.png)
 
 ## Analysis
 
@@ -65,11 +65,11 @@ Design vertical load: **P = 140 lb dead + 1.5 x 400 lb live = 740 lb**.
 4. **Tipping.** Overturning force about a long edge, F = W(D/2)/h, compared against a 75 lb shove.
 5. **Racking.** The shove is split across four legs, the resulting moment at each leg top is converted to a couple across the tie plate, and that is compared against screw capacity.
 
-![Beam diagrams](figures/beam_diagrams.png)
+![Beam diagrams](assets/images/figures/beam_diagrams.png)
 
 ### Results
 
-![Utilization](figures/utilization.png)
+![Utilization](assets/images/figures/utilization.png)
 
 | Check | Demand / allowable | Verdict |
 |---|---|---|
@@ -88,7 +88,7 @@ Design vertical load: **P = 140 lb dead + 1.5 x 400 lb live = 740 lb**.
 - **The long beam span is the weak link.** A single 2x4 spanning 60 in with no intermediate support is at 134% of allowable bending stress under the full dynamic design load. The model is deliberately conservative: it ignores the couch's own 2x4 rails and the decking planks, which stiffen the beam in reality (composite action), and it assumes the worst-case simultaneous load. It is still the right place to add margin.
 - **Adding a mid-span leg cuts beam bending stress by about 75%.** Halving the span cuts the moment by 4x, so utilization drops from 1.34 to **0.34**. Doubling the beam (two 2x4s fastened face to face) gets a similar benefit without changing the layout.
 
-![Span sensitivity](figures/span_sensitivity.png)
+![Span sensitivity](/assets/images/figures/span_sensitivity.png)
 
 - **Stiffness in the racking direction depends on the corner ties.** At 75 lb of shove the ties are at 77% of screw capacity. A diagonal knee brace in each frame plane, or tying the back legs to a wall stud where the room allows it, would raise this margin substantially.
 - **It can tip.** A free-standing structure like this overturns at about 150 lb of lateral force at seat height. Anchoring the top rail to the wall (with permission in a dorm) removes the tipping mode.
