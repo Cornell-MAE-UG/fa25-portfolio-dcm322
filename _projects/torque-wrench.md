@@ -2,8 +2,8 @@
 layout: project
 title: "Torque Wrench Design"
 description: "My mechanical design and structural analysis of a torque wrench for a 600 lb·ft target."
-image: /assets/images/torque-wrench/fusion-working-cad-feature.png
-imagealt: "My Fusion CAD model of the torque wrench, shown in side view."
+image: /assets/images/torque-wrench/torque-wrench-full-view.png
+imagealt: "Full side view of my torque wrench CAD model, with the complete handle and wrench head visible."
 technologies:
   - Granta EduPack
   - Autodesk Fusion
